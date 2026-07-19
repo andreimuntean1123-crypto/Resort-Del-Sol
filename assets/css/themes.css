@@ -1,0 +1,121 @@
+/* =============================================================
+   Resort Del Sol — themes.css
+   Moduri de afișare & accesibilitate:
+   - luminos (implicit) / întunecat
+   - contrast ridicat
+   - alb-negru (grayscale)
+   - mărire text / font lizibil
+   - oprire animații
+   Activate prin atribute pe <html>: data-theme, data-contrast,
+   data-grayscale, data-textsize, data-readable, data-motion.
+   ============================================================= */
+
+/* ---------- Mod întunecat ---------- */
+:root[data-theme="dark"] {
+  --c-white:        #14202b;
+  --c-cream:        #182732;
+  --c-sand:         #20323f;
+  --bg:             #101b24;
+  --bg-alt:         #16242f;
+  --bg-sunk:        #1d2f3b;
+  --surface:        #1a2a35;
+  --surface-2:      #1f303c;
+  --text:           #f2ead9;
+  --text-soft:      #d8cdb8;
+  --text-muted:     #a99f8c;
+  --border:         #2c414f;
+  --border-soft:    #243743;
+  --accent:         #d5b878;
+  --accent-deep:    #e0c992;
+  --primary:        #0c141b;
+  --primary-2:      #16242f;
+  --on-primary:     #f2ead9;
+  --link:          #9ec7dd;
+  --shadow-sm:      0 1px 3px rgba(0,0,0,.4);
+  --shadow-md:      0 6px 18px rgba(0,0,0,.45);
+  --shadow-lg:      0 18px 48px rgba(0,0,0,.55);
+}
+:root[data-theme="dark"] .btn--primary { color: #1a1206; }
+:root[data-theme="dark"] .hero::after,
+:root[data-theme="dark"] .page-hero::after { background: linear-gradient(180deg, rgba(6,12,18,.5), rgba(6,12,18,.85)); }
+:root[data-theme="dark"] .site-header { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+:root[data-theme="dark"] .site-footer { background: #0a1219; }
+:root[data-theme="dark"] .card__fav { background: rgba(20,32,42,.85); color: var(--accent); }
+
+/* Sistem: dacă utilizatorul nu a ales manual, respectă preferința OS */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --c-white:#14202b; --c-cream:#182732; --c-sand:#20323f;
+    --bg:#101b24; --bg-alt:#16242f; --bg-sunk:#1d2f3b;
+    --surface:#1a2a35; --surface-2:#1f303c;
+    --text:#f2ead9; --text-soft:#d8cdb8; --text-muted:#a99f8c;
+    --border:#2c414f; --border-soft:#243743;
+    --accent:#d5b878; --accent-deep:#e0c992;
+    --primary:#0c141b; --primary-2:#16242f; --on-primary:#f2ead9;
+    --link:#9ec7dd;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.4); --shadow-md:0 6px 18px rgba(0,0,0,.45); --shadow-lg:0 18px 48px rgba(0,0,0,.55);
+  }
+  :root:not([data-theme]) .site-footer { background:#0a1219; }
+  :root:not([data-theme]) .btn--primary { color:#1a1206; }
+}
+
+/* ---------- Contrast ridicat ---------- */
+:root[data-contrast="high"] {
+  --text: #000000;
+  --text-soft: #10161c;
+  --text-muted: #23303a;
+  --border: #000000;
+  --border-soft: #333333;
+  --accent-deep: #7a5400;
+  --link: #003a8c;
+  --surface: #ffffff;
+  --bg: #ffffff;
+  --bg-alt: #f2f2f2;
+}
+:root[data-contrast="high"][data-theme="dark"] {
+  --text: #ffffff; --text-soft: #f0f0f0; --text-muted: #d5d5d5;
+  --border: #ffffff; --border-soft: #cccccc;
+  --surface: #000000; --bg: #000000; --bg-alt: #0c0c0c;
+  --accent: #ffd15c; --accent-deep: #ffd977; --link: #8ec5ff;
+}
+:root[data-contrast="high"] .btn { border-width: 2px; }
+:root[data-contrast="high"] a { text-decoration: underline; }
+:root[data-contrast="high"] .card, :root[data-contrast="high"] .item-card,
+:root[data-contrast="high"] .fact, :root[data-contrast="high"] .field input,
+:root[data-contrast="high"] .field select { border-width: 2px; }
+:root[data-contrast="high"] .hero::after, :root[data-contrast="high"] .page-hero::after,
+:root[data-contrast="high"] .tile::after { background: rgba(0,0,0,.72); }
+
+/* ---------- Alb-negru ---------- */
+:root[data-grayscale="on"] { filter: grayscale(1); }
+:root[data-grayscale="on"] img, :root[data-grayscale="on"] .tile img { filter: grayscale(1) contrast(1.02); }
+
+/* ---------- Mărire text ---------- */
+:root[data-textsize="lg"]  { --font-scale: 1.14; }
+:root[data-textsize="xl"]  { --font-scale: 1.28; }
+
+/* ---------- Font lizibil (spațiere mărită) ---------- */
+:root[data-readable="on"] {
+  --font-body: "Atkinson Hyperlegible", "Verdana", "Segoe UI", system-ui, sans-serif;
+  --tracking: .02em;
+  --lh: 1.8;
+}
+:root[data-readable="on"] body { word-spacing: .12em; }
+:root[data-readable="on"] p, :root[data-readable="on"] li { letter-spacing: .02em; }
+
+/* ---------- Oprire animații ---------- */
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

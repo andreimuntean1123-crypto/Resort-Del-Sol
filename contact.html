@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Resort Del Sol</title>
+<meta name="description" content="Contactează Resort Del Sol pentru rezervări, evenimente și informații — Málaga, Costa del Sol.">
+<meta name="theme-color" content="#1e3a52">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Contact · Resort Del Sol">
+<meta property="og:description" content="Contactează Resort Del Sol pentru rezervări, evenimente și informații — Málaga, Costa del Sol.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="resort-del-sol-assets/receptie-lobby.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('rds-a11y')||'{}');var r=document.documentElement;['theme','contrast','grayscale','textsize','readable','motion'].forEach(function(k){if(s[k])r.setAttribute('data-'+k,s[k]);});var l=localStorage.getItem('rds-lang');if(l)r.lang=l;}catch(e){}})();</script>
+</head>
+<body data-base="">
+<noscript><div style="background:#1e3a52;color:#fff;padding:1rem;text-align:center">Pentru experiența completă a site-ului, activează JavaScript în browser.</div></noscript>
+
+<main id="main">
+  
+<section class="page-hero"><div class="page-hero__bg"><img src="resort-del-sol-assets/receptie-lobby.jpg" alt="Contact"></div>
+  <div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="nav.home">Acasă</a><span>›</span><span data-i18n="nav.contact">Contact</span></nav><span class="eyebrow" style="color:var(--c-sand)">Contact</span><h1>Contact</h1><p>Scrie-ne pentru rezervări, evenimente sau întrebări. Recepția este deschisă permanent.</p></div>
+</section>
+  <section class="section"><div class="wrap"><div class="contact-grid">
+    <div>
+      <span class="eyebrow">Suntem aici pentru tine</span>
+      <h2>Contact și rezervări</h2>
+      <p class="muted">Recepția este deschisă permanent. Datele de contact se confirmă înainte de publicare.</p>
+      <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+        <div><strong>Adresă</strong><br><span data-config="contact.address"></span>, <span data-config="contact.city"></span>, <span data-config="contact.country"></span></div></div>
+      <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c0 8 7 15 15 15l0-3.5-4-1.5-2 2a11 11 0 0 1-6-6l2-2L11.5 5H8"/></svg>
+        <div><strong>Telefon</strong><br><a data-config-href="tel:|contact.phone" data-config="contact.phone"></a></div></div>
+      <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <div><strong>E-mail</strong><br><a data-config-href="mailto:|contact.email" data-config="contact.email"></a></div></div>
+      <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><strong>Check-in / Check-out</strong><br><span data-config="contact.checkIn"></span> / <span data-config="contact.checkOut"></span></div></div>
+    </div>
+    <div>
+      <form class="stack" data-mock-form="contact">
+        <div class="field"><label for="c-name" data-i18n="form.name">Nume</label><input id="c-name" type="text" required></div>
+        <div class="field"><label for="c-email" data-i18n="form.email">E-mail</label><input id="c-email" type="email" required></div>
+        <div class="field"><label for="c-subj" data-i18n="form.subject">Subiect</label><input id="c-subj" type="text"></div>
+        <div class="field"><label for="c-msg" data-i18n="form.message">Mesaj</label><textarea id="c-msg" required></textarea></div>
+        <button class="btn btn--primary" type="submit" data-i18n="form.send">Trimite</button>
+        <p class="muted" data-mock-msg style="font-size:.85rem"></p>
+        <p class="muted" style="font-size:.8rem" data-i18n="note.mock">Aceasta este o demonstrație. Nu se trimit date către un server.</p>
+      </form>
+    </div>
+  </div></div></section>
+  <section class="section section--alt"><div class="wrap">
+    <div class="map-embed"><div><strong>Hartă</strong><br><span class="muted">Coordonatele și harta se adaugă înainte de publicare (Málaga, Costa del Sol).</span></div></div>
+  </div></section>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/currency.js"></script>
+<script src="assets/js/rooms-data.js"></script>
+<script src="assets/js/a11y.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/gallery.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

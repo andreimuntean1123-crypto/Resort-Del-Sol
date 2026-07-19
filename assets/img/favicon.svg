@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Resort Del Sol">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c3a05b"/>
+      <stop offset="1" stop-color="#a5813d"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="10" fill="#1e3a52"/>
+  <circle cx="24" cy="24" r="18" fill="none" stroke="url(#g)" stroke-width="2"/>
+  <path d="M11 30c3-1 5-4 6-8 1 5 3 8 6 8s5-3 6-8c1 4 3 7 6 8" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="24" cy="15" r="3.4" fill="url(#g)"/>
+</svg>
