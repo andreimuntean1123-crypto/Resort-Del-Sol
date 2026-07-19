@@ -14,6 +14,13 @@ const GREEN = '25362A', GREEN2 = '31472F', MOSS = '6F8F5B', CREAM = 'F3E9D4', CR
 const HSER = 'Cambria', SANS = 'Calibri';
 
 function shadow(){ return { type:'outer', color:'2A2010', blur:9, offset:4, angle:90, opacity:0.28 }; }
+// Framed image: shadow lives on a backing shape (Mac PowerPoint rejects shadows
+// applied directly to a picture -> "cannot display image"). The image sits on top
+// and fully covers the backing, so only the drop shadow spills out around it.
+function framedImage(s, file, x, y, w, h){
+  s.addShape(p.ShapeType.rect, { x, y, w, h, fill:{color:'FFFFFF'}, shadow:shadow() });
+  s.addImage({ path:A(file), x, y, w, h });
+}
 function pageNo(s, n){
   s.addText([{text:"Muntean's Home", options:{color:MUTE, bold:true}},{text:'  ·  UnicăSuți 3D', options:{color:MUTE}}],
     { x:0.5, y:7.02, w:6, h:0.3, fontFace:SANS, fontSize:9, align:'left' });
@@ -43,7 +50,7 @@ function eyebrow(s, num, txt, color){
   const s = p.addSlide();
   s.background = { color: PAPER };
   eyebrow(s, 2, 'Modelul casei 3D');
-  s.addImage({ path:A('house_main.png'), x:6.55, y:1.15, w:6.4, h:4.9, shadow:shadow() });
+  framedImage(s, 'house_main.png', 6.55, 1.15, 6.4, 4.9);
   s.addText('Casa UnicăSuți', { x:0.6, y:1.7, w:5.8, h:0.9, fontFace:HSER, fontSize:40, bold:true, color:GREEN });
   s.addText('Randare principală', { x:0.62, y:2.6, w:5.8, h:0.4, fontFace:SANS, fontSize:14, italic:true, color:AMBERD });
   s.addText('Lemn masiv, bază din piatră și un acoperiș elegant în două ape — o casă gândită pentru liniște, în mijlocul naturii.',
@@ -65,13 +72,12 @@ function eyebrow(s, num, txt, color){
   s.background = { color: GREEN2 };
   s.addImage({ path:A('bg_dark.png'), x:0, y:0, w:13.333, h:7.5 });
   eyebrow(s, 3, 'Exterior 360°', AMBER);
-  s.addText([{text:'', options:{}}], {x:0,y:0,w:0.01,h:0.01}); // noop
   s.addText('Casa, din orice unghi', { x:0.6, y:1.15, w:9, h:0.7, fontFace:HSER, fontSize:30, bold:true, color:PAPER });
   const imgs = ['angle1.png','angle2.png','angle3.png','angle4.png'];
   const labels = ['Fațada principală','Colț sud-vest','Latura grădinii','Vedere de seară'];
   imgs.forEach((im,i)=>{
     const x = 0.6 + (i%4)*3.12;
-    s.addImage({ path:A(im), x, y:2.35, w:2.9, h:2.18, shadow:shadow() });
+    framedImage(s, im, x, 2.35, 2.9, 2.18);
     s.addText(labels[i], { x, y:4.55, w:2.9, h:0.35, fontFace:SANS, fontSize:12.5, bold:true, color:CREAM, align:'center' });
   });
   // video note
@@ -88,7 +94,7 @@ function eyebrow(s, num, txt, color){
   const s = p.addSlide();
   s.background = { color: PAPER };
   eyebrow(s, 4, 'Planul casei');
-  s.addImage({ path:A('floorplan.png'), x:0.5, y:1.35, w:7.7, h:5.6, shadow:shadow() });
+  framedImage(s, 'floorplan.png', 0.5, 1.35, 7.7, 5.6);
   s.addText('Vedere de sus', { x:8.5, y:1.5, w:4.4, h:0.7, fontFace:HSER, fontSize:32, bold:true, color:GREEN });
   s.addText('Organizarea camerelor, intrarea și dimensiunile disponibile.', { x:8.52, y:2.35, w:4.35, h:0.9, fontFace:SANS, fontSize:15, color:INK, lineSpacingMultiple:1.2 });
   const rooms = [['Living','22 m²'],['Bucătărie','11 m²'],['Dormitor','14 m²'],['Baie','6 m²'],['Hol / Intrare','—'],['Terasă','+ exterior']];
@@ -107,7 +113,7 @@ function eyebrow(s, num, txt, color){
   const s = p.addSlide();
   s.background = { color: PAPER };
   eyebrow(s, 5, 'Secțiune 3D');
-  s.addImage({ path:A('section.png'), x:5.3, y:1.35, w:7.5, h:5.5, shadow:shadow() });
+  framedImage(s, 'section.png', 5.3, 1.35, 7.5, 5.5);
   s.addText('Casa cu acoperișul ridicat', { x:0.6, y:1.75, w:4.6, h:1.3, fontFace:HSER, fontSize:32, bold:true, color:GREEN, lineSpacingMultiple:0.95 });
   s.addText('Fără acoperiș, se văd camerele și circulația interioară — cum se leagă living-ul de bucătărie, dormitor și baie.',
     { x:0.62, y:3.2, w:4.4, h:1.6, fontFace:SANS, fontSize:16, color:INK, lineSpacingMultiple:1.25 });
@@ -131,7 +137,7 @@ function eyebrow(s, num, txt, color){
   cells.forEach((c,i)=>{
     const x = 0.6 + (i%2)*6.25;
     const y = 1.45 + Math.floor(i/2)*2.85;
-    s.addImage({ path:A(c[0]), x, y, w:6.0, h:2.4, shadow:shadow() });
+    framedImage(s, c[0], x, y, 6.0, 2.4);
     s.addShape(p.ShapeType.roundRect, { x:x+0.18, y:y+0.18, w:1.7, h:0.5, rectRadius:0.08, fill:{color:GREEN} });
     s.addText(c[1], { x:x+0.18, y:y+0.18, w:1.7, h:0.5, fontFace:SANS, fontSize:13.5, bold:true, color:CREAM, align:'center', valign:'middle' });
   });
@@ -156,7 +162,7 @@ function eyebrow(s, num, txt, color){
   mats.forEach((m,i)=>{
     const x = 0.6 + (i%3)*4.12;
     const y = 2.1 + Math.floor(i/3)*2.5;
-    s.addImage({ path:A(m[0]), x, y, w:1.55, h:1.3, shadow:shadow() });
+    framedImage(s, m[0], x, y, 1.55, 1.3);
     s.addText(m[1], { x:x+1.75, y:y+0.02, w:2.2, h:0.45, fontFace:HSER, fontSize:17, bold:true, color:AMBER });
     s.addText(m[2], { x:x+1.75, y:y+0.5, w:2.25, h:0.9, fontFace:SANS, fontSize:11.5, color:CREAM, lineSpacingMultiple:1.1 });
   });
