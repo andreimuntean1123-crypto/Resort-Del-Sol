@@ -138,11 +138,52 @@ window.RDS_I18N = {
     "note.mock": "Esto es una demostración. No se realizan pagos reales ni se envían datos a un servidor.",
     "note.langPending": "Traducción en curso — se muestra la versión en rumano.",
     "note.priceDemo": "Los precios mostrados son orientativos (demo). Tarifas reales por confirmar antes de publicar."
+  },
+
+  ru: {
+    "tbd": "— требует подтверждения —",
+    "demo.badge": "Демо",
+    "nav.home": "Главная", "nav.rooms": "Номера и апартаменты", "nav.offers": "Специальные предложения",
+    "nav.dining": "Рестораны и бары", "nav.pool": "Бассейн и пляж", "nav.spa": "Спа и велнес",
+    "nav.experiences": "Впечатления", "nav.gallery": "Галерея", "nav.weddings": "Свадьбы и мероприятия",
+    "nav.about": "О нас", "nav.contact": "Контакты", "nav.book": "Забронировать", "nav.account": "Мой аккаунт",
+    "nav.menu": "Меню",
+    "navs.rooms": "Номера", "navs.offers": "Предложения", "navs.dining": "Рестораны", "navs.pool": "Бассейн", "navs.spa": "Спа", "navs.about": "О нас", "navs.weddings": "Свадьбы",
+    "cta.book": "Забронировать", "cta.bookNow": "Забронировать сейчас", "cta.viewRoom": "Смотреть номер",
+    "cta.details": "Подробнее", "cta.discover": "Узнать больше", "cta.viewAll": "Смотреть все",
+    "cta.reserve": "Забронировать", "cta.compare": "Сравнить", "cta.availability": "Проверить наличие",
+    "cta.explore": "Исследовать", "cta.back": "Назад", "cta.next": "Продолжить", "cta.contact": "Связаться с нами",
+    "common.from": "от", "common.night": "ночь", "common.perNight": "/ ночь",
+    "common.guests": "гостей", "common.readMore": "Узнать больше", "common.persons": "человек",
+    "common.new": "Новинка",
+    "bw.title": "Проверить наличие", "bw.checkin": "Заезд", "bw.checkout": "Выезд",
+    "bw.guests": "Гости", "bw.rooms": "Номера", "bw.search": "Поиск", "bw.adults": "Взрослые", "bw.children": "Дети",
+    "footer.explore": "Навигация", "footer.stay": "Ваш отдых", "footer.legal": "Правовая информация",
+    "footer.help": "Поддержка", "footer.follow": "Подписывайтесь", "footer.contact": "Контакты",
+    "footer.newsletter": "Рассылка",
+    "footer.newsletterText": "Предложения и истории с Коста-дель-Соль — прямо в вашей почте.",
+    "footer.subscribe": "Подписаться", "footer.email": "Ваш email",
+    "footer.rights": "Все права защищены.",
+    "footer.concept": "Вымышленный концептуальный объект. Юридические данные, адрес, тарифы и политики будут подтверждены перед публикацией.",
+    "a11y.open": "Настройки доступности", "a11y.title": "Доступность",
+    "a11y.subtitle": "Настройте отображение сайта.",
+    "a11y.theme": "Тема", "a11y.light": "Светлая", "a11y.dark": "Тёмная",
+    "a11y.contrast": "Высокий контраст", "a11y.grayscale": "Чёрно-белый",
+    "a11y.textsize": "Размер текста", "a11y.normal": "Обычный", "a11y.large": "Крупный", "a11y.xlarge": "Очень крупный",
+    "a11y.readable": "Читаемый шрифт", "a11y.motion": "Отключить анимации",
+    "a11y.on": "Включено", "a11y.off": "Выключено", "a11y.reset": "Сбросить настройки",
+    "cookie.text": "Мы используем файлы cookie для работы сайта, аналитики и персонализации. Вы можете выбрать, что принять.",
+    "cookie.accept": "Принять все", "cookie.reject": "Только необходимые", "cookie.settings": "Настройки",
+    "form.name": "Имя", "form.email": "Email", "form.phone": "Телефон", "form.message": "Сообщение",
+    "form.send": "Отправить", "form.subject": "Тема", "form.required": "Обязательное поле",
+    "note.mock": "Это демонстрация. Реальные платежи не производятся, данные на сервер не отправляются.",
+    "note.langPending": "Перевод в процессе — отображается версия на румынском языке.",
+    "note.priceDemo": "Указанные цены ориентировочны (демо). Реальные тарифы будут подтверждены перед публикацией."
   }
 };
 
 (function () {
-  var COMPLETE = ["ro", "en", "es"];
+  var COMPLETE = ["ro", "en", "es", "ru"];
   var KEY = "rds-lang";
 
   function stored() {

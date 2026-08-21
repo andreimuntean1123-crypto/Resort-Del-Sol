@@ -52,8 +52,9 @@ window.RDS_CONFIG = {
 
   languages: {
     ro: { label: "Română",  flag: "🇷🇴", complete: true },
-    es: { label: "Español",  flag: "🇪🇸", complete: true },
     en: { label: "English",  flag: "🇬🇧", complete: true },
+    ru: { label: "Русский", flag: "🇷🇺", complete: true },
+    es: { label: "Español",  flag: "🇪🇸", complete: true },
     de: { label: "Deutsch",  flag: "🇩🇪", complete: false },
     fr: { label: "Français", flag: "🇫🇷", complete: false },
     it: { label: "Italiano", flag: "🇮🇹", complete: false }

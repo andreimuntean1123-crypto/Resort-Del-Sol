@@ -72,12 +72,12 @@
     var rooms = window.RDS_ROOMS || [];
     var head =
       "<thead><tr>" +
-        "<th>" + (L() === "ro" ? "Unitate" : L() === "es" ? "Unidad" : "Unit") + "</th>" +
-        "<th>" + (L() === "ro" ? "Tip" : L() === "es" ? "Tipo" : "Type") + "</th>" +
+        "<th>" + (L() === "ro" ? "Unitate" : L() === "es" ? "Unidad" : L() === "ru" ? "Номер" : "Unit") + "</th>" +
+        "<th>" + (L() === "ro" ? "Tip" : L() === "es" ? "Tipo" : L() === "ru" ? "Тип" : "Type") + "</th>" +
         "<th>" + t("common.persons") + "</th>" +
-        "<th>" + (L() === "ro" ? "Paturi" : L() === "es" ? "Camas" : "Beds") + "</th>" +
-        "<th>" + (L() === "ro" ? "Vedere" : L() === "es" ? "Vista" : "View") + "</th>" +
-        "<th>" + (L() === "ro" ? "Preț orientativ" : L() === "es" ? "Precio orient." : "Indicative price") + "</th>" +
+        "<th>" + (L() === "ro" ? "Paturi" : L() === "es" ? "Camas" : L() === "ru" ? "Кровати" : "Beds") + "</th>" +
+        "<th>" + (L() === "ro" ? "Vedere" : L() === "es" ? "Vista" : L() === "ru" ? "Вид" : "View") + "</th>" +
+        "<th>" + (L() === "ro" ? "Preț orientativ" : L() === "es" ? "Precio orient." : L() === "ru" ? "Ориентировочная цена" : "Indicative price") + "</th>" +
         "<th></th>" +
       "</tr></thead>";
     var body = "<tbody>" + rooms.map(function (r) {
@@ -97,31 +97,31 @@
 
   /* ---------------- Galerie ---------------- */
   var MEDIA = [
-    { f: "hotel-exterior.jpg", c: { ro: "Fațada resortului", en: "Resort facade", es: "Fachada del resort" }, cat: "resort" },
-    { f: "receptie-lobby.jpg", c: { ro: "Recepție și lobby", en: "Reception & lobby", es: "Recepción y lobby" }, cat: "resort" },
-    { f: "piscina-infinity.jpg", c: { ro: "Piscina infinity", en: "Infinity pool", es: "Piscina infinita" }, cat: "resort" },
-    { f: "plaja-privata.jpg", c: { ro: "Plaja privată", en: "Private beach", es: "Playa privada" }, cat: "resort" },
-    { f: "spa-tratamente.jpg", c: { ro: "Spa și tratamente", en: "Spa & treatments", es: "Spa y tratamientos" }, cat: "resort" },
-    { f: "piscina-interioara-sauna.jpg", c: { ro: "Piscină interioară și saună", en: "Indoor pool & sauna", es: "Piscina interior y sauna" }, cat: "resort" },
-    { f: "sala-fitness.jpg", c: { ro: "Sala de fitness", en: "Fitness room", es: "Gimnasio" }, cat: "resort" },
-    { f: "club-copii.jpg", c: { ro: "Clubul pentru copii", en: "Kids club", es: "Club infantil" }, cat: "resort" },
-    { f: "nunti-evenimente.jpg", c: { ro: "Nunți și evenimente", en: "Weddings & events", es: "Bodas y eventos" }, cat: "resort" },
-    { f: "experiente-mare-yoga.jpg", c: { ro: "Experiențe pe mare și yoga", en: "Sea experiences & yoga", es: "Experiencias en el mar y yoga" }, cat: "resort" },
-    { f: "camera-brisa-del-mar.jpg", c: { ro: "Brisa del Mar", en: "Brisa del Mar", es: "Brisa del Mar" }, cat: "camere" },
-    { f: "camera-sol-dorado.jpg", c: { ro: "Sol Dorado", en: "Sol Dorado", es: "Sol Dorado" }, cat: "camere" },
-    { f: "camera-horizonte-azul.jpg", c: { ro: "Horizonte Azul", en: "Horizonte Azul", es: "Horizonte Azul" }, cat: "camere" },
-    { f: "camera-jardin-andaluz.jpg", c: { ro: "Jardín Andaluz", en: "Jardín Andaluz", es: "Jardín Andaluz" }, cat: "camere" },
-    { f: "camera-familia-costa-del-sol.jpg", c: { ro: "Familia Costa del Sol", en: "Familia Costa del Sol", es: "Familia Costa del Sol" }, cat: "camere" },
-    { f: "junior-suite-malaga.jpg", c: { ro: "Junior Suite Málaga", en: "Junior Suite Málaga", es: "Junior Suite Málaga" }, cat: "camere" },
-    { f: "suite-mediterranea.jpg", c: { ro: "Suite Mediterránea", en: "Suite Mediterránea", es: "Suite Mediterránea" }, cat: "camere" },
-    { f: "suite-luna-de-malaga.jpg", c: { ro: "Suite Luna de Málaga", en: "Suite Luna de Málaga", es: "Suite Luna de Málaga" }, cat: "camere" },
-    { f: "villa-del-sol.jpg", c: { ro: "Villa del Sol", en: "Villa del Sol", es: "Villa del Sol" }, cat: "camere" },
-    { f: "penthouse-costa-azul.jpg", c: { ro: "Penthouse Costa Azul", en: "Penthouse Costa Azul", es: "Penthouse Costa Azul" }, cat: "camere" },
-    { f: "restaurant-marea-mediterranea.jpg", c: { ro: "Maréa Mediterránea", en: "Maréa Mediterránea", es: "Maréa Mediterránea" }, cat: "gastronomie" },
-    { f: "restaurant-sabores-de-andalucia.jpg", c: { ro: "Sabores de Andalucía", en: "Sabores de Andalucía", es: "Sabores de Andalucía" }, cat: "gastronomie" },
-    { f: "azul-rooftop-lounge.jpg", c: { ro: "Azul Rooftop Lounge", en: "Azul Rooftop Lounge", es: "Azul Rooftop Lounge" }, cat: "gastronomie" },
-    { f: "arena-beach-bar.jpg", c: { ro: "Arena Beach Bar", en: "Arena Beach Bar", es: "Arena Beach Bar" }, cat: "gastronomie" },
-    { f: "cafe-del-sol.jpg", c: { ro: "Café del Sol", en: "Café del Sol", es: "Café del Sol" }, cat: "gastronomie" }
+    { f: "hotel-exterior.jpg", c: { ro: "Fațada resortului", en: "Resort facade", es: "Fachada del resort", ru: "Фасад курорта" }, cat: "resort" },
+    { f: "receptie-lobby.jpg", c: { ro: "Recepție și lobby", en: "Reception & lobby", es: "Recepción y lobby", ru: "Ресепшен и лобби" }, cat: "resort" },
+    { f: "piscina-infinity.jpg", c: { ro: "Piscina infinity", en: "Infinity pool", es: "Piscina infinita", ru: "Бассейн-инфинити" }, cat: "resort" },
+    { f: "plaja-privata.jpg", c: { ro: "Plaja privată", en: "Private beach", es: "Playa privada", ru: "Частный пляж" }, cat: "resort" },
+    { f: "spa-tratamente.jpg", c: { ro: "Spa și tratamente", en: "Spa & treatments", es: "Spa y tratamientos", ru: "Спа и процедуры" }, cat: "resort" },
+    { f: "piscina-interioara-sauna.jpg", c: { ro: "Piscină interioară și saună", en: "Indoor pool & sauna", es: "Piscina interior y sauna", ru: "Крытый бассейн и сауна" }, cat: "resort" },
+    { f: "sala-fitness.jpg", c: { ro: "Sala de fitness", en: "Fitness room", es: "Gimnasio", ru: "Фитнес-зал" }, cat: "resort" },
+    { f: "club-copii.jpg", c: { ro: "Clubul pentru copii", en: "Kids club", es: "Club infantil", ru: "Детский клуб" }, cat: "resort" },
+    { f: "nunti-evenimente.jpg", c: { ro: "Nunți și evenimente", en: "Weddings & events", es: "Bodas y eventos", ru: "Свадьбы и мероприятия" }, cat: "resort" },
+    { f: "experiente-mare-yoga.jpg", c: { ro: "Experiențe pe mare și yoga", en: "Sea experiences & yoga", es: "Experiencias en el mar y yoga", ru: "Морские развлечения и йога" }, cat: "resort" },
+    { f: "camera-brisa-del-mar.jpg", c: { ro: "Brisa del Mar", en: "Brisa del Mar", es: "Brisa del Mar", ru: "Brisa del Mar" }, cat: "camere" },
+    { f: "camera-sol-dorado.jpg", c: { ro: "Sol Dorado", en: "Sol Dorado", es: "Sol Dorado", ru: "Sol Dorado" }, cat: "camere" },
+    { f: "camera-horizonte-azul.jpg", c: { ro: "Horizonte Azul", en: "Horizonte Azul", es: "Horizonte Azul", ru: "Horizonte Azul" }, cat: "camere" },
+    { f: "camera-jardin-andaluz.jpg", c: { ro: "Jardín Andaluz", en: "Jardín Andaluz", es: "Jardín Andaluz", ru: "Jardín Andaluz" }, cat: "camere" },
+    { f: "camera-familia-costa-del-sol.jpg", c: { ro: "Familia Costa del Sol", en: "Familia Costa del Sol", es: "Familia Costa del Sol", ru: "Familia Costa del Sol" }, cat: "camere" },
+    { f: "junior-suite-malaga.jpg", c: { ro: "Junior Suite Málaga", en: "Junior Suite Málaga", es: "Junior Suite Málaga", ru: "Junior Suite Málaga" }, cat: "camere" },
+    { f: "suite-mediterranea.jpg", c: { ro: "Suite Mediterránea", en: "Suite Mediterránea", es: "Suite Mediterránea", ru: "Suite Mediterránea" }, cat: "camere" },
+    { f: "suite-luna-de-malaga.jpg", c: { ro: "Suite Luna de Málaga", en: "Suite Luna de Málaga", es: "Suite Luna de Málaga", ru: "Suite Luna de Málaga" }, cat: "camere" },
+    { f: "villa-del-sol.jpg", c: { ro: "Villa del Sol", en: "Villa del Sol", es: "Villa del Sol", ru: "Villa del Sol" }, cat: "camere" },
+    { f: "penthouse-costa-azul.jpg", c: { ro: "Penthouse Costa Azul", en: "Penthouse Costa Azul", es: "Penthouse Costa Azul", ru: "Penthouse Costa Azul" }, cat: "camere" },
+    { f: "restaurant-marea-mediterranea.jpg", c: { ro: "Maréa Mediterránea", en: "Maréa Mediterránea", es: "Maréa Mediterránea", ru: "Maréa Mediterránea" }, cat: "gastronomie" },
+    { f: "restaurant-sabores-de-andalucia.jpg", c: { ro: "Sabores de Andalucía", en: "Sabores de Andalucía", es: "Sabores de Andalucía", ru: "Sabores de Andalucía" }, cat: "gastronomie" },
+    { f: "azul-rooftop-lounge.jpg", c: { ro: "Azul Rooftop Lounge", en: "Azul Rooftop Lounge", es: "Azul Rooftop Lounge", ru: "Azul Rooftop Lounge" }, cat: "gastronomie" },
+    { f: "arena-beach-bar.jpg", c: { ro: "Arena Beach Bar", en: "Arena Beach Bar", es: "Arena Beach Bar", ru: "Arena Beach Bar" }, cat: "gastronomie" },
+    { f: "cafe-del-sol.jpg", c: { ro: "Café del Sol", en: "Café del Sol", es: "Café del Sol", ru: "Café del Sol" }, cat: "gastronomie" }
   ];
   window.RDS_MEDIA = MEDIA;
 

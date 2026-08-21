@@ -49,7 +49,7 @@ deci meniul, subsolul și componentele comune se editează într-un singur fiși
   mod alb-negru, mărire text, font lizibil, oprire animații. Navigare la tastatură,
   skip-link, ARIA, `:focus-visible`; respectă `prefers-color-scheme` și
   `prefers-reduced-motion`. Setările se salvează în `localStorage`.
-- **Limbi** (comutator în header): RO, ES, EN complet; DE/FR/IT au comutatorul activ
+- **Limbi** (comutator în header): RO, EN, RU, ES complet; DE/FR/IT au comutatorul activ
   și cad pe RO cu marcaj „traducere în curs". Dicționare în `assets/js/i18n.js`.
 - **Valute**: EUR / USD / GBP / RON (rate orientative), formatare pe toate prețurile.
 - **Camere**: 10 unități dintr-o singură sursă de date (`assets/js/rooms-data.js`),
@@ -64,7 +64,7 @@ deci meniul, subsolul și componentele comune se editează într-un singur fiși
 
 ## Editează conținutul
 
-- **Camere** → `assets/js/rooms-data.js` (texte RO/EN/ES, facilități, vedere etc.).
+- **Camere** → `assets/js/rooms-data.js` (texte RO/EN/RU/ES, facilități, vedere etc.).
 - **Meniu / footer / rețele sociale** → `assets/js/main.js`.
 - **Traduceri interfață** → `assets/js/i18n.js`.
 - **Imagini** → `resort-del-sol-assets/` (păstrează numele fișierelor).

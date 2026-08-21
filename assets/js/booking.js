@@ -19,17 +19,17 @@
   var today = new Date().toISOString().slice(0, 10);
 
   var MEALS = [
-    { id: "none", label: { ro: "Fără masă", en: "No meals", es: "Sin comidas" }, price: 0 },
-    { id: "breakfast", label: { ro: "Mic dejun", en: "Breakfast", es: "Desayuno" }, price: 25 },
-    { id: "half", label: { ro: "Demipensiune", en: "Half board", es: "Media pensión" }, price: 45 },
-    { id: "all", label: { ro: "All-inclusive", en: "All-inclusive", es: "Todo incluido" }, price: 90 }
+    { id: "none", label: { ro: "Fără masă", en: "No meals", es: "Sin comidas", ru: "Без питания" }, price: 0 },
+    { id: "breakfast", label: { ro: "Mic dejun", en: "Breakfast", es: "Desayuno", ru: "Завтрак" }, price: 25 },
+    { id: "half", label: { ro: "Demipensiune", en: "Half board", es: "Media pensión", ru: "Полупансион" }, price: 45 },
+    { id: "all", label: { ro: "All-inclusive", en: "All-inclusive", es: "Todo incluido", ru: "Всё включено" }, price: 90 }
   ];
   var EXTRAS = [
-    { id: "transfer", label: { ro: "Transfer aeroport", en: "Airport transfer", es: "Traslado aeropuerto" }, price: 60, per: "stay" },
-    { id: "spa", label: { ro: "Acces spa", en: "Spa access", es: "Acceso al spa" }, price: 40, per: "stay" },
-    { id: "romantic", label: { ro: "Decor romantic", en: "Romantic decor", es: "Decoración romántica" }, price: 80, per: "stay" },
-    { id: "parking", label: { ro: "Parcare", en: "Parking", es: "Parking" }, price: 15, per: "night" },
-    { id: "cot", label: { ro: "Pătuț pentru copil", en: "Baby cot", es: "Cuna" }, price: 0, per: "stay" }
+    { id: "transfer", label: { ro: "Transfer aeroport", en: "Airport transfer", es: "Traslado aeropuerto", ru: "Трансфер из аэропорта" }, price: 60, per: "stay" },
+    { id: "spa", label: { ro: "Acces spa", en: "Spa access", es: "Acceso al spa", ru: "Доступ в спа" }, price: 40, per: "stay" },
+    { id: "romantic", label: { ro: "Decor romantic", en: "Romantic decor", es: "Decoración romántica", ru: "Романтическое оформление" }, price: 80, per: "stay" },
+    { id: "parking", label: { ro: "Parcare", en: "Parking", es: "Parking", ru: "Парковка" }, price: 15, per: "night" },
+    { id: "cot", label: { ro: "Pătuț pentru copil", en: "Baby cot", es: "Cuna", ru: "Детская кроватка" }, price: 0, per: "stay" }
   ];
   var PROMOS = { "SOL10": 0.10, "VARA2026": 0.15, "CLUBDELSOL": 0.12 };
 
@@ -73,7 +73,8 @@
   var STEP_LABELS = {
     ro: ["Date & oaspeți", "Cameră", "Extras & cod", "Date & plată", "Confirmare"],
     en: ["Dates & guests", "Room", "Extras & code", "Details & payment", "Confirmation"],
-    es: ["Fechas & huéspedes", "Habitación", "Extras & código", "Datos & pago", "Confirmación"]
+    es: ["Fechas & huéspedes", "Habitación", "Extras & código", "Datos & pago", "Confirmación"],
+    ru: ["Даты и гости", "Номер", "Доп. услуги и код", "Данные и оплата", "Подтверждение"]
   };
   function lab() { return STEP_LABELS[L()] || STEP_LABELS.ro; }
 
@@ -109,7 +110,7 @@
           '<div class="field"><label for="bk-ch">' + t("bw.children") + '</label><select id="bk-ch">' + optRange(0, 4, state.children) + "</select></div>" +
         "</div>";
     } else if (state.step === 2) {
-      html = "<h2>" + lab()[1] + "</h2><p class=\"muted\">" + (l === "ro" ? "Alege unitatea de cazare." : l === "es" ? "Elige el alojamiento." : "Choose your accommodation.") + '</p><div class="stack" style="margin-top:1rem">' +
+      html = "<h2>" + lab()[1] + "</h2><p class=\"muted\">" + (l === "ro" ? "Alege unitatea de cazare." : l === "es" ? "Elige el alojamiento." : l === "ru" ? "Выберите номер." : "Choose your accommodation.") + '</p><div class="stack" style="margin-top:1rem">' +
         (window.RDS_ROOMS || []).map(function (r) {
           var checked = state.room === r.slug ? " checked" : "";
           return '<label class="extra"><input type="radio" name="bk-room" value="' + r.slug + '"' + checked + ">" +
@@ -119,20 +120,20 @@
         }).join("") + "</div>";
     } else if (state.step === 3) {
       html = "<h2>" + lab()[2] + "</h2>" +
-        "<h3 style=\"margin-top:1rem\">" + (l === "ro" ? "Planuri de masă" : l === "es" ? "Planes de comidas" : "Meal plans") + "</h3>" +
+        "<h3 style=\"margin-top:1rem\">" + (l === "ro" ? "Planuri de masă" : l === "es" ? "Planes de comidas" : l === "ru" ? "Варианты питания" : "Meal plans") + "</h3>" +
         '<div class="extras-grid" style="margin-top:.6rem">' + MEALS.map(function (m) {
           var checked = state.meal === m.id ? " checked" : "";
-          var price = m.price ? ("+" + money(m.price) + " /" + t("common.night") + "/" + t("common.persons")) : (l === "ro" ? "inclus" : l === "es" ? "incluido" : "included");
+          var price = m.price ? ("+" + money(m.price) + " /" + t("common.night") + "/" + t("common.persons")) : (l === "ro" ? "inclus" : l === "es" ? "incluido" : l === "ru" ? "включено" : "included");
           return '<label class="extra"><input type="radio" name="bk-meal" value="' + m.id + '"' + checked + '><span><strong>' + tr(m.label) + "</strong><small>" + price + "</small></span></label>";
         }).join("") + "</div>" +
-        "<h3 style=\"margin-top:1.4rem\">" + (l === "ro" ? "Servicii suplimentare" : l === "es" ? "Servicios adicionales" : "Add-ons") + "</h3>" +
+        "<h3 style=\"margin-top:1.4rem\">" + (l === "ro" ? "Servicii suplimentare" : l === "es" ? "Servicios adicionales" : l === "ru" ? "Дополнительные услуги" : "Add-ons") + "</h3>" +
         '<div class="extras-grid" style="margin-top:.6rem">' + EXTRAS.map(function (e) {
           var checked = state.extras[e.id] ? " checked" : "";
-          var price = e.price ? ("+" + money(e.price) + (e.per === "night" ? (" /" + t("common.night")) : "")) : (l === "ro" ? "gratuit" : l === "es" ? "gratis" : "free");
+          var price = e.price ? ("+" + money(e.price) + (e.per === "night" ? (" /" + t("common.night")) : "")) : (l === "ro" ? "gratuit" : l === "es" ? "gratis" : l === "ru" ? "бесплатно" : "free");
           return '<label class="extra"><input type="checkbox" data-extra="' + e.id + '"' + checked + '><span><strong>' + tr(e.label) + "</strong><small>" + price + "</small></span></label>";
         }).join("") + "</div>" +
-        '<div class="field" style="margin-top:1.4rem;max-width:320px"><label for="bk-promo">' + (l === "ro" ? "Cod promoțional" : l === "es" ? "Código promocional" : "Promo code") + '</label>' +
-        '<div style="display:flex;gap:.5rem"><input type="text" id="bk-promo" value="' + state.promo + '" placeholder="SOL10"><button class="btn btn--ghost btn--sm" type="button" id="bk-promo-apply">' + (l === "ro" ? "Aplică" : l === "es" ? "Aplicar" : "Apply") + '</button></div>' +
+        '<div class="field" style="margin-top:1.4rem;max-width:320px"><label for="bk-promo">' + (l === "ro" ? "Cod promoțional" : l === "es" ? "Código promocional" : l === "ru" ? "Промокод" : "Promo code") + '</label>' +
+        '<div style="display:flex;gap:.5rem"><input type="text" id="bk-promo" value="' + state.promo + '" placeholder="SOL10"><button class="btn btn--ghost btn--sm" type="button" id="bk-promo-apply">' + (l === "ro" ? "Aplică" : l === "es" ? "Aplicar" : l === "ru" ? "Применить" : "Apply") + '</button></div>' +
         '<p class="field__hint" id="bk-promo-msg"></p></div>';
     } else if (state.step === 4) {
       html = "<h2>" + lab()[3] + "</h2>" +
@@ -140,25 +141,25 @@
           '<div class="field"><label for="bk-name">' + t("form.name") + '</label><input id="bk-name" type="text" required></div>' +
           '<div class="field"><label for="bk-email">' + t("form.email") + '</label><input id="bk-email" type="email" required></div>' +
         "</div>" +
-        '<div class="field"><label for="bk-req">' + (l === "ro" ? "Solicitări speciale" : l === "es" ? "Peticiones especiales" : "Special requests") + '</label><textarea id="bk-req" placeholder="' + (l === "ro" ? "ex. etaj superior, pat suplimentar…" : "…") + '"></textarea></div>' +
+        '<div class="field"><label for="bk-req">' + (l === "ro" ? "Solicitări speciale" : l === "es" ? "Peticiones especiales" : l === "ru" ? "Особые пожелания" : "Special requests") + '</label><textarea id="bk-req" placeholder="' + (l === "ro" ? "ex. etaj superior, pat suplimentar…" : l === "ru" ? "например: верхний этаж, дополнительная кровать…" : "…") + '"></textarea></div>' +
         '<div class="notice" style="margin:1.2rem 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span data-i18n="note.mock">' + t("note.mock") + "</span></div>" +
-        "<h3>" + (l === "ro" ? "Plată securizată (demo)" : l === "es" ? "Pago seguro (demo)" : "Secure payment (demo)") + "</h3>" +
+        "<h3>" + (l === "ro" ? "Plată securizată (demo)" : l === "es" ? "Pago seguro (demo)" : l === "ru" ? "Безопасная оплата (демо)" : "Secure payment (demo)") + "</h3>" +
         '<div class="grid grid-2" style="margin-top:.6rem">' +
-          '<div class="field" style="grid-column:1/-1"><label for="bk-card">' + (l === "ro" ? "Număr card" : "Card") + '</label><input id="bk-card" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="off"></div>' +
-          '<div class="field"><label for="bk-exp">' + (l === "ro" ? "Expirare" : l === "es" ? "Caducidad" : "Expiry") + '</label><input id="bk-exp" placeholder="MM/AA"></div>' +
+          '<div class="field" style="grid-column:1/-1"><label for="bk-card">' + (l === "ro" ? "Număr card" : l === "ru" ? "Номер карты" : "Card") + '</label><input id="bk-card" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="off"></div>' +
+          '<div class="field"><label for="bk-exp">' + (l === "ro" ? "Expirare" : l === "es" ? "Caducidad" : l === "ru" ? "Срок действия" : "Expiry") + '</label><input id="bk-exp" placeholder="MM/AA"></div>' +
           '<div class="field"><label for="bk-cvc">CVC</label><input id="bk-cvc" placeholder="123" inputmode="numeric"></div>' +
         "</div>";
     } else if (state.step === 5) {
       var c = calc(), r = roomObj();
       html = '<div class="center" style="padding:1rem 0">' +
         '<div style="width:76px;height:76px;border-radius:50%;background:color-mix(in srgb,var(--accent) 22%,var(--surface));color:var(--accent-deep);display:grid;place-items:center;margin:0 auto 1rem"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>' +
-        "<h2>" + (l === "ro" ? "Rezervare confirmată (demo)" : l === "es" ? "Reserva confirmada (demo)" : "Booking confirmed (demo)") + "</h2>" +
-        '<p class="muted" style="max-width:46ch;margin:.4rem auto">' + (l === "ro" ? "Aceasta este o confirmare demonstrativă. Un voucher și o factură ar fi trimise pe e-mail." : l === "es" ? "Confirmación de demostración. Se enviaría un voucher y una factura por correo." : "Demo confirmation. A voucher and invoice would be emailed.") + "</p>" +
+        "<h2>" + (l === "ro" ? "Rezervare confirmată (demo)" : l === "es" ? "Reserva confirmada (demo)" : l === "ru" ? "Бронирование подтверждено (демо)" : "Booking confirmed (demo)") + "</h2>" +
+        '<p class="muted" style="max-width:46ch;margin:.4rem auto">' + (l === "ro" ? "Aceasta este o confirmare demonstrativă. Un voucher și o factură ar fi trimise pe e-mail." : l === "es" ? "Confirmación de demostración. Se enviaría un voucher y una factura por correo." : l === "ru" ? "Это демонстрационное подтверждение. Ваучер и счёт были бы отправлены на почту." : "Demo confirmation. A voucher and invoice would be emailed.") + "</p>" +
         '<div class="summary-box" style="max-width:420px;margin:1.4rem auto;text-align:left;position:static">' +
           '<h3>' + (r ? r.name : "") + "</h3>" +
           '<div class="summary-row"><span>' + t("bw.checkin") + "</span><span>" + state.checkin + "</span></div>" +
           '<div class="summary-row"><span>' + t("bw.checkout") + "</span><span>" + state.checkout + "</span></div>" +
-          '<div class="summary-row"><span>' + (l === "ro" ? "Nopți" : l === "es" ? "Noches" : "Nights") + "</span><span>" + c.n + "</span></div>" +
+          '<div class="summary-row"><span>' + (l === "ro" ? "Nopți" : l === "es" ? "Noches" : l === "ru" ? "Ночей" : "Nights") + "</span><span>" + c.n + "</span></div>" +
           '<div class="summary-row total"><span>Total</span><span class="amount">' + money(c.total) + "</span></div>" +
         "</div>" +
         '<div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">' +
@@ -187,7 +188,7 @@
     var l = L();
     if (state.step === 5) { nav.innerHTML = ""; return; }
     var back = state.step > 1 ? '<button class="btn btn--ghost" type="button" id="bk-back" data-i18n="cta.back">Înapoi</button>' : "<span></span>";
-    var nextLabel = state.step === 4 ? (l === "ro" ? "Plătește (demo)" : l === "es" ? "Pagar (demo)" : "Pay (demo)") : t("cta.next");
+    var nextLabel = state.step === 4 ? (l === "ro" ? "Plătește (demo)" : l === "es" ? "Pagar (demo)" : l === "ru" ? "Оплатить (демо)" : "Pay (demo)") : t("cta.next");
     var next = '<button class="btn btn--primary" type="button" id="bk-next">' + nextLabel + "</button>";
     nav.innerHTML = back + next;
     var b = document.getElementById("bk-back"); if (b) b.addEventListener("click", function () { go(state.step - 1); });
@@ -195,7 +196,7 @@
   }
 
   function onNext() {
-    if (state.step === 2 && !state.room) { alert(L() === "ro" ? "Alege o cameră." : L() === "es" ? "Elige una habitación." : "Please choose a room."); return; }
+    if (state.step === 2 && !state.room) { alert(L() === "ro" ? "Alege o cameră." : L() === "es" ? "Elige una habitación." : L() === "ru" ? "Выберите номер." : "Please choose a room."); return; }
     go(state.step + 1);
   }
   function go(s) { state.step = Math.max(1, Math.min(5, s)); renderStep(); window.scrollTo({ top: app.offsetTop - 90, behavior: "smooth" }); }
@@ -220,7 +221,7 @@
         var msg = document.getElementById("bk-promo-msg");
         state.promo = code;
         if (PROMOS[code]) { state.promoRate = PROMOS[code]; msg.textContent = "✓ -" + (PROMOS[code] * 100) + "%"; msg.style.color = "var(--accent-deep)"; }
-        else { state.promoRate = 0; msg.textContent = L() === "ro" ? "Cod invalid" : L() === "es" ? "Código no válido" : "Invalid code"; msg.style.color = "var(--c-terracotta)"; }
+        else { state.promoRate = 0; msg.textContent = L() === "ro" ? "Cod invalid" : L() === "es" ? "Código no válido" : L() === "ru" ? "Неверный код" : "Invalid code"; msg.style.color = "var(--c-terracotta)"; }
         renderSummary();
       });
     }
@@ -233,14 +234,14 @@
     var rows = "";
     rows += summaryRow(t("bw.checkin"), state.checkin);
     rows += summaryRow(t("bw.checkout"), state.checkout);
-    rows += summaryRow((l === "ro" ? "Nopți" : l === "es" ? "Noches" : "Nights"), String(c.n));
-    rows += summaryRow((l === "ro" ? "Oaspeți" : l === "es" ? "Huéspedes" : "Guests"), state.adults + " + " + state.children);
+    rows += summaryRow((l === "ro" ? "Nopți" : l === "es" ? "Noches" : l === "ru" ? "Ночей" : "Nights"), String(c.n));
+    rows += summaryRow((l === "ro" ? "Oaspeți" : l === "es" ? "Huéspedes" : l === "ru" ? "Гости" : "Guests"), state.adults + " + " + state.children);
     if (r) rows += summaryRow(r.name + " × " + c.n, money(c.roomTotal));
     if (c.mealTotal) rows += summaryRow(tr(c.meal.label), money(c.mealTotal));
-    if (c.extrasTotal) rows += summaryRow((l === "ro" ? "Extras" : l === "es" ? "Extras" : "Add-ons"), money(c.extrasTotal));
-    if (c.discount) rows += summaryRow((l === "ro" ? "Reducere" : l === "es" ? "Descuento" : "Discount") + " (" + state.promo + ")", "-" + money(c.discount));
+    if (c.extrasTotal) rows += summaryRow((l === "ro" ? "Extras" : l === "es" ? "Extras" : l === "ru" ? "Доп. услуги" : "Add-ons"), money(c.extrasTotal));
+    if (c.discount) rows += summaryRow((l === "ro" ? "Reducere" : l === "es" ? "Descuento" : l === "ru" ? "Скидка" : "Discount") + " (" + state.promo + ")", "-" + money(c.discount));
     host.innerHTML =
-      "<h3>" + (l === "ro" ? "Rezumat" : l === "es" ? "Resumen" : "Summary") + "</h3>" +
+      "<h3>" + (l === "ro" ? "Rezumat" : l === "es" ? "Resumen" : l === "ru" ? "Итоги" : "Summary") + "</h3>" +
       rows +
       '<div class="summary-row total"><span>Total</span><span class="amount">' + money(c.total) + "</span></div>" +
       '<p class="muted" style="font-size:.75rem;margin-top:.6rem">' + t("note.priceDemo") + "</p>";

@@ -13,32 +13,55 @@
 
   function heartSVG() { return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.3 2 5 5.2 5c2 0 3.3 1.2 4 2.3C9.8 6.2 11.1 5 13.1 5 16.3 5 18 8.3 16.4 11.7 13.9 16.3 12 21 12 21z"/></svg>'; }
 
+  var ROOM_LABELS = {
+    overview: { ro: "Prezentare", en: "Overview", es: "Descripción", ru: "Обзор" },
+    facilities: { ro: "Facilități", en: "Facilities", es: "Instalaciones", ru: "Удобства" },
+    size: { ro: "Suprafață", en: "Size", es: "Superficie", ru: "Площадь" },
+    beds: { ro: "Paturi", en: "Beds", es: "Camas", ru: "Кровати" },
+    view: { ro: "Vedere", en: "View", es: "Vista", ru: "Вид" },
+    capacity: { ro: "Capacitate", en: "Capacity", es: "Capacidad", ru: "Вместимость" },
+    policies: { ro: "Tarife și politici", en: "Rates & policies", es: "Tarifas y políticas", ru: "Тарифы и условия" },
+    price: { ro: "Preț (tarif oficial)", en: "Price (official rate)", es: "Precio (tarifa oficial)", ru: "Цена (официальный тариф)" },
+    taxes: { ro: "Taxe și TVA", en: "Taxes & VAT", es: "Impuestos e IVA", ru: "Налоги и НДС" },
+    meals: { ro: "Planuri de masă", en: "Meal plans", es: "Planes de comidas", ru: "Варианты питания" },
+    cancel: { ro: "Politica de anulare", en: "Cancellation", es: "Cancelación", ru: "Политика отмены" },
+    avail: { ro: "Disponibilitate", en: "Availability", es: "Disponibilidad", ru: "Наличие мест" },
+    vtour: { ro: "Tur virtual 360°", en: "360° virtual tour", es: "Tour virtual 360°", ru: "Виртуальный тур 360°" },
+    vtnote: {
+      ro: "Tur virtual demonstrativ — conținutul se adaugă înainte de publicare.",
+      en: "Demo virtual tour — content to be added before publishing.",
+      es: "Tour virtual de demostración — contenido por añadir antes de publicar.",
+      ru: "Демонстрационный виртуальный тур — содержимое будет добавлено перед публикацией."
+    },
+    related: { ro: "Alte unități", en: "Other units", es: "Otras unidades", ru: "Другие номера" },
+    mealsInfo: {
+      ro: "Mic dejun, demipensiune sau all-inclusive — se pot adăuga la rezervare.",
+      en: "Breakfast, half-board or all-inclusive — can be added at booking.",
+      es: "Desayuno, media pensión o todo incluido — se pueden añadir en la reserva.",
+      ru: "Завтрак, полупансион или всё включено — можно добавить при бронировании."
+    },
+    cancelInfo: {
+      ro: "Condițiile de anulare depind de tarif și se afișează la rezervare. Se confirmă înainte de publicare.",
+      en: "Cancellation terms depend on the rate and are shown at booking. To be confirmed before publishing.",
+      es: "Las condiciones de cancelación dependen de la tarifa y se muestran al reservar. Por confirmar antes de publicar.",
+      ru: "Условия отмены зависят от тарифа и показываются при бронировании. Будут подтверждены перед публикацией."
+    },
+    availInfo: {
+      ro: "Verifică datele disponibile și rezervă în câțiva pași.",
+      en: "Check available dates and book in a few steps.",
+      es: "Consulta las fechas disponibles y reserva en pocos pasos.",
+      ru: "Проверьте доступные даты и забронируйте в несколько шагов."
+    }
+  };
+
   function labels() {
     var l = L();
-    return {
-      overview: l === "ro" ? "Prezentare" : l === "es" ? "Descripción" : "Overview",
-      facilities: l === "ro" ? "Facilități" : l === "es" ? "Instalaciones" : "Facilities",
-      persons: t("common.persons"),
-      size: l === "ro" ? "Suprafață" : l === "es" ? "Superficie" : "Size",
-      beds: l === "ro" ? "Paturi" : l === "es" ? "Camas" : "Beds",
-      view: l === "ro" ? "Vedere" : l === "es" ? "Vista" : "View",
-      capacity: l === "ro" ? "Capacitate" : l === "es" ? "Capacidad" : "Capacity",
-      policies: l === "ro" ? "Tarife și politici" : l === "es" ? "Tarifas y políticas" : "Rates & policies",
-      price: l === "ro" ? "Preț (tarif oficial)" : l === "es" ? "Precio (tarifa oficial)" : "Price (official rate)",
-      taxes: l === "ro" ? "Taxe și TVA" : l === "es" ? "Impuestos e IVA" : "Taxes & VAT",
-      meals: l === "ro" ? "Planuri de masă" : l === "es" ? "Planes de comidas" : "Meal plans",
-      cancel: l === "ro" ? "Politica de anulare" : l === "es" ? "Cancelación" : "Cancellation",
-      avail: l === "ro" ? "Disponibilitate" : l === "es" ? "Disponibilidad" : "Availability",
-      vtour: l === "ro" ? "Tur virtual 360°" : l === "es" ? "Tour virtual 360°" : "360° virtual tour",
-      vtnote: l === "ro" ? "Tur virtual demonstrativ — conținutul se adaugă înainte de publicare." : l === "es" ? "Tour virtual de demostración — contenido por añadir antes de publicar." : "Demo virtual tour — content to be added before publishing.",
-      from: t("common.from"),
-      perNight: t("common.perNight"),
-      related: l === "ro" ? "Alte unități" : l === "es" ? "Otras unidades" : "Other units",
-      mealsInfo: l === "ro" ? "Mic dejun, demipensiune sau all-inclusive — se pot adăuga la rezervare." : l === "es" ? "Desayuno, media pensión o todo incluido — se pueden añadir en la reserva." : "Breakfast, half-board or all-inclusive — can be added at booking.",
-      cancelInfo: l === "ro" ? "Condițiile de anulare depind de tarif și se afișează la rezervare. Se confirmă înainte de publicare." : l === "es" ? "Las condiciones de cancelación dependen de la tarifa y se muestran al reservar. Por confirmar antes de publicar." : "Cancellation terms depend on the rate and are shown at booking. To be confirmed before publishing.",
-      availInfo: l === "ro" ? "Verifică datele disponibile și rezervă în câțiva pași." : l === "es" ? "Consulta las fechas disponibles y reserva en pocos pasos." : "Check available dates and book in a few steps.",
-      demoPriceNote: t("note.priceDemo")
-    };
+    var lb = { persons: t("common.persons"), from: t("common.from"), perNight: t("common.perNight"), demoPriceNote: t("note.priceDemo") };
+    Object.keys(ROOM_LABELS).forEach(function (key) {
+      var entry = ROOM_LABELS[key];
+      lb[key] = entry[l] || entry.en;
+    });
+    return lb;
   }
 
   function render() {
@@ -104,7 +127,7 @@
           "</div>" +
           '<a class="btn btn--primary btn--block" href="' + window.RDS_url("rezervare.html?room=" + r.slug) + '" data-i18n="cta.reserve">Rezervă</a>' +
           '<a class="btn btn--ghost btn--block" style="margin-top:.6rem" href="' + window.RDS_url("camere.html#comparatie") + '" data-i18n="cta.compare">Compară</a>' +
-          '<button class="btn btn--ghost btn--block" type="button" style="margin-top:.6rem" data-fav="' + r.slug + '">' + heartSVG() + " " + (L() === "ro" ? "Salvează" : L() === "es" ? "Guardar" : "Save") + "</button>" +
+          '<button class="btn btn--ghost btn--block" type="button" style="margin-top:.6rem" data-fav="' + r.slug + '">' + heartSVG() + " " + (L() === "ro" ? "Salvează" : L() === "es" ? "Guardar" : L() === "ru" ? "Сохранить" : "Save") + "</button>" +
           '<div class="notice notice--info" style="margin-top:1rem;font-size:.82rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>' + lb.availInfo + "</span></div>" +
         "</div></aside>" +
       "</div></div></section>" +
